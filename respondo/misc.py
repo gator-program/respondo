@@ -1,12 +1,13 @@
 import numpy as np
+from adcc import IsrMethod
 
 
 def select_property_method(matrix):
-    if matrix.method.level < 3:
-        return matrix.method
+    if matrix.method.level.to_int() < 3:
+        return matrix.method.as_method(IsrMethod)
     else:
         # Auto-select second-order properties for third-order calc
-        return matrix.method.at_level(2)
+        return matrix.method.as_method_at_level(IsrMethod, 2)
 
 
 # taken from adcc (written by mfherbst)

@@ -246,7 +246,7 @@ class MatrixWrapper:
             assert callable(projection)
             self._projection = projection
         if self.fold_doubles:
-            assert self.matrix.method.level == 2
+            assert self.matrix.method.level.to_int() == 2
         self.__select_matrix()
 
     def __str__(self):
