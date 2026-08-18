@@ -1,6 +1,6 @@
 import numpy as np
 from adcc.adc_pp.state2state_transition_dm import state2state_transition_dm
-from adcc.OneParticleOperator import product_trace
+from adcc.NParticleOperator import product_trace
 from adcc.solver.conjugate_gradient import conjugate_gradient, default_print
 
 from respondo.jacobi_diis import jacobi_diis
@@ -97,8 +97,9 @@ def transition_polarizability(method, ground_state, from_vecs, ops, to_vecs):
         from_vecs = [from_vecs]
     if not isinstance(to_vecs, list):
         to_vecs = [to_vecs]
-    if not isinstance(ops, list):
-        ops = [ops]
+    if not isinstance(ops, (tuple, list)):
+        ops = (ops,)
+
 
     ret = np.zeros((len(from_vecs), len(ops), len(to_vecs)))
     for i, from_vec in enumerate(from_vecs):
@@ -114,8 +115,8 @@ def transition_polarizability_complex(method, ground_state, from_vecs, ops, to_v
         from_vecs = [from_vecs]
     if not isinstance(to_vecs, list):
         to_vecs = [to_vecs]
-    if not isinstance(ops, list):
-        ops = [ops]
+    if not isinstance(ops, (tuple, list)):
+        ops = (ops,)
 
     # TODO: maybe use non-complex transition_polarizability function?
     # TODO: "recognize" ResponseVector/AmplitudeVector

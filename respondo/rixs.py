@@ -61,7 +61,8 @@ def rixs(state, omega, gamma, property_method=None, rotating_wave=True, **solver
         F += F_prime.T
     else:
         mom_product = np.einsum(
-            "A,B->AB", state.transition_dipole_moment, mp.dipole_moment(property_method.level)
+            "A,B->AB", state.transition_dipole_moment,
+            mp.dipole_moment(property_method.level.to_int())
         )
         gs_term = +mom_product / (-(omega + complex(0, gamma))) - mom_product.T / (
             omega_prime + complex(0, gamma)
